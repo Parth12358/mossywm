@@ -1039,6 +1039,10 @@ int main(int argc, char *argv[]) {
 	 * necessary.
 	 */
 	server.scene = wlr_scene_create();
+	float color[4] = {0.3f, 0.0f, 0.4f, 1.0f};
+	struct wlr_scene_rect *rectangle =wlr_scene_rect_create(&server.scene->tree, 10000, 10000, color);
+	
+	wlr_scene_node_lower_to_bottom(&rectangle->node);
 	server.scene_layout = wlr_scene_attach_output_layout(server.scene, server.output_layout);
 
 	/* Set up xdg-shell version 3. The xdg-shell is a Wayland protocol which is
