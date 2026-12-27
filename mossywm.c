@@ -692,8 +692,12 @@ static void server_new_output(struct wl_listener *listener, void *data) {
 static void xdg_toplevel_map(struct wl_listener *listener, void *data) {
 	/* Called when the surface is mapped, or ready to display on-screen. */
 	struct mossy_toplevel *toplevel = wl_container_of(listener, toplevel, map);
+	const char *app_id = toplevel->xdg_toplevel->app_id;
+	const char *title = toplevel->xdg_toplevel->title;
+	wlr_log(WLR_INFO, "map: app_id=%s title=%s", app_id ? app_id: "(none)", title ? title: "(none)");
 
 	wl_list_insert(&toplevel->server->toplevels, &toplevel->link);
+	
 
 	focus_toplevel(toplevel);
 }
@@ -701,6 +705,12 @@ static void xdg_toplevel_map(struct wl_listener *listener, void *data) {
 static void xdg_toplevel_unmap(struct wl_listener *listener, void *data) {
 	/* Called when the surface is unmapped, and should no longer be shown. */
 	struct mossy_toplevel *toplevel = wl_container_of(listener, toplevel, unmap);
+
+
+	const char* app_id=toplevel->xdg_toplevel->app_id;
+	const char* title=toplevel->xdg_toplevel->title;
+
+	wlr_log(WLR_INFO, "unmap: app_id=%s title=%s", app_id ? app_id: "(none)", title ? title: "(none)");
 
 	/* Reset the cursor mode if the grabbed toplevel was unmapped. */
 	if (toplevel == toplevel->server->grabbed_toplevel) {
@@ -714,6 +724,8 @@ static void xdg_toplevel_commit(struct wl_listener *listener, void *data) {
 	/* Called when a new surface state is committed. */
 	struct mossy_toplevel *toplevel = wl_container_of(listener, toplevel, commit);
 
+	
+
 	if (toplevel->xdg_toplevel->base->initial_commit) {
 		/* When an xdg_surface performs an initial commit, the compositor must
 		 * reply with a configure so the client can map the surface. tinywl
@@ -721,6 +733,11 @@ static void xdg_toplevel_commit(struct wl_listener *listener, void *data) {
 		 * dimensions itself. */
 		wlr_xdg_toplevel_set_size(toplevel->xdg_toplevel, 0, 0);
 	}
+
+	const char* app_id=toplevel->xdg_toplevel->app_id;
+	const char* title=toplevel->xdg_toplevel->title;
+
+	wlr_log(WLR_INFO, "commit: app_id=%s title=%s", app_id ? app_id: "(none)", title ? title: "(none)");
 }
 
 static void xdg_toplevel_destroy(struct wl_listener *listener, void *data) {
@@ -735,6 +752,11 @@ static void xdg_toplevel_destroy(struct wl_listener *listener, void *data) {
 	wl_list_remove(&toplevel->request_resize.link);
 	wl_list_remove(&toplevel->request_maximize.link);
 	wl_list_remove(&toplevel->request_fullscreen.link);
+	//loggin ts
+	const char* app_id=toplevel->xdg_toplevel->app_id;
+	const char* title=toplevel->xdg_toplevel->title;
+
+	wlr_log(WLR_INFO, "commit: app_id=%s title=%s", app_id ? app_id: "(none)", title ? title: "(none)");
 
 	free(toplevel);
 }
@@ -832,6 +854,13 @@ static void server_new_xdg_toplevel(struct wl_listener *listener, void *data) {
 		wlr_scene_xdg_surface_create(&toplevel->server->scene->tree, xdg_toplevel->base);
 	toplevel->scene_tree->node.data = toplevel;
 	xdg_toplevel->base->data = toplevel->scene_tree;
+
+	//log ts
+	const char* app_id=toplevel->xdg_toplevel->app_id;
+	const char* title=toplevel->xdg_toplevel->title;
+
+	wlr_log(WLR_INFO, "new: app_id=%s title=%s", app_id ? app_id: "(none)", title ? title: "(none)");
+
 
 	/* Listen to the various events it can emit */
 	toplevel->map.notify = xdg_toplevel_map;
