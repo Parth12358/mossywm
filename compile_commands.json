@@ -1,0 +1,22 @@
+[
+  {
+    "file": "mossywm.c",
+    "arguments": [
+      "/usr/bin/cc",
+      "-c",
+      "mossywm.c",
+      "-g",
+      "-Werror",
+      "-I/usr/include/wlroots-0.20",
+      "-I/usr/include/pixman-1",
+      "-I/usr/include/libdrm",
+      "-fsanitize=address,undefined",
+      "-I.",
+      "-DWLR_USE_UNSTABLE",
+      "-o",
+      "mossywm.o"
+    ],
+    "directory": "/home/parth/Projects/mosswm/mossywm",
+    "output": "mossywm.o"
+  }
+]

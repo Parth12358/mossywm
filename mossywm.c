@@ -179,7 +179,22 @@ static bool handle_keybinding(struct tinywl_server *server, xkb_keysym_t sym) {
 	 *
 	 * This function assumes Alt is held down.
 	 */
+	 //Whya re they declared here
 	switch (sym) {
+	case XKB_KEY_Return:
+		wlr_log(WLR_INFO, "enter pressed, shoudl open trerminal");
+		if (fork() == 0) {
+			execl("/bin/sh", "/bin/sh", "-c",  "alacritty", (void *)NULL);
+			_exit(1);
+			//execl(PATH, PROGRAM, Method, What is run, EOL)
+			// could also do a static void spawn(const chat *cmd){
+			// if (fork()==0){
+			// execl("....")}
+			// }
+		
+		}	
+
+		break;
 	case XKB_KEY_Escape:
 		wl_display_terminate(server->wl_display);
 		break;
@@ -251,6 +266,8 @@ static void server_new_keyboard(struct tinywl_server *server,
 		struct wlr_input_device *device) {
 	struct wlr_keyboard *wlr_keyboard = wlr_keyboard_from_input_device(device);
 
+	//create keyboard and allocate 
+
 	struct tinywl_keyboard *keyboard = calloc(1, sizeof(*keyboard));
 	keyboard->server = server;
 	keyboard->wlr_keyboard = wlr_keyboard;
@@ -267,6 +284,7 @@ static void server_new_keyboard(struct tinywl_server *server,
 	wlr_keyboard_set_repeat_info(wlr_keyboard, 25, 600);
 
 	/* Here we set up listeners for keyboard events. */
+	//Listeners
 	keyboard->modifiers.notify = keyboard_handle_modifiers;
 	wl_signal_add(&wlr_keyboard->events.modifiers, &keyboard->modifiers);
 	keyboard->key.notify = keyboard_handle_key;
@@ -286,6 +304,7 @@ static void server_new_pointer(struct tinywl_server *server,
 	 * is proxied through wlr_cursor. On another compositor, you might take this
 	 * opportunity to do libinput configuration on the device to set
 	 * acceleration, etc. */
+	 //Bruh, everything is through wlr_cursor
 	wlr_cursor_attach_input_device(server->cursor, device);
 }
 
