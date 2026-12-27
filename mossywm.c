@@ -195,6 +195,20 @@ static bool handle_keybinding(struct mossy_server *server, xkb_keysym_t sym) {
 		}	
 
 		break;
+
+	//close active window
+	case XKB_KEY_q:
+		//if the list is empty stop
+		if (wl_list_length(&server->toplevels) < 1) {
+			break;
+		}
+
+		struct mossy_toplevel *curr_toplevel = wl_container_of(server->toplevels.next, curr_toplevel, link);
+		wlr_xdg_toplevel_send_close(curr_toplevel->xdg_toplevel);
+
+		break;
+
+
 	case XKB_KEY_Escape:
 		wl_display_terminate(server->wl_display);
 		break;
@@ -718,6 +732,14 @@ static void xdg_toplevel_unmap(struct wl_listener *listener, void *data) {
 	}
 
 	wl_list_remove(&toplevel->link);
+
+	if (!wl_list_empty(&toplevel->server->toplevels)){
+		struct mossy_toplevel *next = wl_container_of(toplevel->server->toplevels.next, next, link);
+
+		focus_toplevel(next);
+
+	}
+
 }
 
 static void xdg_toplevel_commit(struct wl_listener *listener, void *data) {
@@ -756,7 +778,7 @@ static void xdg_toplevel_destroy(struct wl_listener *listener, void *data) {
 	const char* app_id=toplevel->xdg_toplevel->app_id;
 	const char* title=toplevel->xdg_toplevel->title;
 
-	wlr_log(WLR_INFO, "commit: app_id=%s title=%s", app_id ? app_id: "(none)", title ? title: "(none)");
+	wlr_log(WLR_INFO, "destroy: app_id=%s title=%s", app_id ? app_id: "(none)", title ? title: "(none)");
 
 	free(toplevel);
 }
