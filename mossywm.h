@@ -117,6 +117,10 @@ struct mossy_keyboard {
 };
 
 void server_new_output(struct wl_listener *listener, void *data);
+void focus_toplevel(struct mossy_toplevel *toplevel);
+void server_new_xdg_toplevel(struct wl_listener *listener, void *data);
+void server_new_xdg_popup(struct wl_listener *listener, void *data);
+void reset_cursor_mode(struct mossy_server *server);
 
 
 
