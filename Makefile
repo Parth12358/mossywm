@@ -7,7 +7,7 @@ LIBS!=$(PKG_CONFIG) --libs $(PKGS)
 
 all: mossywm
 
-mossywm.o: mossywm.c
+mossywm.o: mossywm.c mossywm.h
 	$(CC) -c $< -g -Werror $(CFLAGS) -fsanitize=address,undefined -I. -DWLR_USE_UNSTABLE -o $@
 mossywm: mossywm.o
 	$(CC) $^ -g -Werror $(CFLAGS) -fsanitize=address,undefined $(LDFLAGS) $(LIBS) -o $@
